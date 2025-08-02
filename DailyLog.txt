@@ -1,0 +1,39 @@
+# Mein Daily Log
+## Datum: 01.09.2023
+
+### Notizen
+
+- Erster Ansatz: Implementierung von kleinen, spezialisierten Modellen mit vorgeschaltetem Roter.
+- Der Router könnte ein Modell zur Klassifizierung der Anfragen verwenden, um die Anfrage an das passende spezialisierte Modell weiterzuleiten.
+- Vorteil: Reduzierung der Komplexität und Verbesserung der Effizienz und Testbarkeit.
+
+#### Make or Buy Entscheidung
+
+Im ersten Impuls würde ich das Open Source RedHat Modell nehmen, welches schon mit dem COCO Datenset trainiert wurde.
+Finden spezialisiertes Modell und Finetuning dieser, könnte der vielversprechendste Ansatz sein, um die Leistung zu verbessern.
+
+Allerings sind viele große neuronale Netze nicht Datensparsam und evntuell auch weniger für den industriellen Einsatz geeignet,
+da sie eventuell nicht effizient auf eingebetteten Systemen laufen können.
+
+#### Ansatz
+
+Probleme: Unbalancierte Datensätze
+Lösungswege: Dynamisches Under-/Oversampling und Data Augmentation. Mit Keras lassen sich beispielsweise Batch-Generatoren erstellen, die diese Techniken unterstützen.
+Ebenso lassen sich mit diesen Generatoren, Varianten von Bildern erstellen und die Datenmenge so erweitern.
+
+Da die Daten unbalanciert sind, könnte ich meine eigene CNN Architektur aufbauen und dann mti einem balancierten Datensatz, wie
+COCO trainieren. Dadurch habe ich ein starkes Basismodell, welches die Fähigkeit hat, Objekte zu erkennen.
+
+Anschließend lasse ich für die Spezialisierung den Klassifikationskopf ersetzen und finetune das Modell auf die für die
+benötigten Domänen.
+
+Aufgabenbereiche der Architektur:
+
+1. Klassifizierung der Domäne
+2. Weiterleitung an spezialisiertes Modell
+3. Modell liefert Ergebnis zurück
+
+1. Schritt: Aufbau einer ETL Pipeline, die die Daten für das Training der Modelle vorbereitet.
+Jede Domain braucht eventuell seine eigene Pipeline.
+Ziel: Die Bilder müssen vom Bildformat in ein Tensorflow Dataset überführt werden.
+

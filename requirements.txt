@@ -1,0 +1,10 @@
+tensorflow-gpu
+tensorflow~=2.17.0
+keras~=3.6.0
+tensorflow-addons
+imbalanced-learn
+pycocotools~=2.0.10
+numpy
+tqdm~=4.67.1
+requests~=2.32.4
+opencv-python
